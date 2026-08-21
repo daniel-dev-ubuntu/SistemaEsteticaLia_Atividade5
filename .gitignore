@@ -1,0 +1,7 @@
+/target/
+/build/
+/dist/
+/.nb-gradlenb/
+/nbproject/private/
+*.log
+.DS_Store
