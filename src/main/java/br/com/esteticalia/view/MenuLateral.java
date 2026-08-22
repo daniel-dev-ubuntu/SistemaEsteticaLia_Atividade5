@@ -1,6 +1,7 @@
 package br.com.esteticalia.view;
 
-import br.com.esteticalia.util.CoresProjeto;import java.awt.*;
+import br.com.esteticalia.util.CoresProjeto;
+import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
@@ -60,8 +61,7 @@ public class MenuLateral extends JPanel {
         btnAlterarStatus.setBounds(10, 200, 160, 30);
         estilizarBotao(btnAlterarStatus);
         add(btnAlterarStatus);
-        
-     
+
         btnNovoProfissional = new JButton("\u2795  Novo Profissional");
         btnNovoProfissional.setBounds(10, 240, 160, 30);
         estilizarBotao(btnNovoProfissional);
@@ -143,14 +143,33 @@ public class MenuLateral extends JPanel {
     }
 
     // GETTERS E MÉTODOS DE CONTROLE
-    public JButton getBtnNovoProfissional() { return btnNovoProfissional; }
-    public JButton getBtnEditarComissao() { return btnEditarComissao; }
-    public JButton getBtnAlterarStatus() { return btnAlterarStatus; }
+    public JButton getBtnNovoProfissional() {
+        return btnNovoProfissional;
+    }
 
-    public void setAcaoNovoProfissional(ActionListener acao) { btnNovoProfissional.addActionListener(acao); }
-    public void mostrarNovoProfissional(boolean mostrar) { btnNovoProfissional.setVisible(mostrar); }
-    public void mostrarEditarComissao(boolean mostrar) { btnEditarComissao.setVisible(mostrar); }
-    public void mostrarAlterarStatus(boolean mostrar) { btnAlterarStatus.setVisible(mostrar); }
+    public JButton getBtnEditarComissao() {
+        return btnEditarComissao;
+    }
+
+    public JButton getBtnAlterarStatus() {
+        return btnAlterarStatus;
+    }
+
+    public void setAcaoNovoProfissional(ActionListener acao) {
+        btnNovoProfissional.addActionListener(acao);
+    }
+
+    public void mostrarNovoProfissional(boolean mostrar) {
+        btnNovoProfissional.setVisible(mostrar);
+    }
+
+    public void mostrarEditarComissao(boolean mostrar) {
+        btnEditarComissao.setVisible(mostrar);
+    }
+
+    public void mostrarAlterarStatus(boolean mostrar) {
+        btnAlterarStatus.setVisible(mostrar);
+    }
 
     private void estilizarBotao(JButton botao) {
         botao.setBackground(CoresProjeto.ROSA);

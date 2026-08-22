@@ -219,7 +219,7 @@ public class TelaAgendamento_Cadastro extends JFrame {
         painelCabecalho = new JPanel();
         painelCabecalho.setBackground(CoresProjeto.CINZA);
         painelCabecalho.setBounds(180, 0, 844, 45);
-        
+
         painelCabecalho.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, CoresProjeto.ROSA));
 
         painelCorpo = new JPanel(null);
@@ -233,9 +233,10 @@ public class TelaAgendamento_Cadastro extends JFrame {
     private void criarFormulario() {
 
         JLabel lblTitulo = new JLabel("Cadastros e Agendamentos");
-        lblTitulo.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, 28));
+        lblTitulo.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, 30));
         lblTitulo.setForeground(CoresProjeto.BORDO);
-        lblTitulo.setBounds(230, 35, 400, 40);
+        lblTitulo.setBounds(0, 35, 844, 40);
+        lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
         painelCorpo.add(lblTitulo);
 
         int alturaCampo = 30;
@@ -304,23 +305,21 @@ public class TelaAgendamento_Cadastro extends JFrame {
             "Buço",
             "Sobrancelha"
         });
-        
+
         comboServicos.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         comboServicos.setForeground(CoresProjeto.BORDO);
         comboServicos.setBackground(Color.WHITE);
         comboServicos.setBounds(xDir, y3 + 20, larguraCampo, alturaCampo);
         painelCorpo.add(comboServicos);
 
- // Botão Adicionar Serviço
         btnAdicionar = new JButton("Adicionar Serviço +");
         btnAdicionar.setBounds(xDir + 50, y3 + 60, 180, 32);
         estilizarBotao(btnAdicionar);
         painelCorpo.add(btnAdicionar);
 
-
         int yBuscaBase = y3 + gapY + 40;
         int yBusca = yBuscaBase + 40;
-        // Buscar Telefone
+
         painelCorpo.add(label("Buscar Cliente por Telefone:", xEsq, yBusca));
         txtBuscarTelefone = new JTextField();
         estilizarCampoTexto(txtBuscarTelefone);
@@ -330,6 +329,7 @@ public class TelaAgendamento_Cadastro extends JFrame {
         painelCorpo.add(label("Total do Agendamento:", xDir, yBusca));
         txtValorTotal = new JTextField();
         estilizarCampoTexto(txtValorTotal);
+        txtValorTotal.setHorizontalAlignment(SwingConstants.CENTER);
         txtValorTotal.setBounds(xDir, yBusca + 20, larguraCampo, alturaCampo);
         txtValorTotal.setEditable(false);
         painelCorpo.add(txtValorTotal);
@@ -339,16 +339,14 @@ public class TelaAgendamento_Cadastro extends JFrame {
         chkFidelidade.setFont(new Font("Segoe UI", Font.BOLD, 13));
         chkFidelidade.setForeground(CoresProjeto.BORDO);
         chkFidelidade.setOpaque(false);// Mantém o fundo transparente
-        
+
         painelCorpo.add(chkFidelidade);
 
-       
         configurarBotaoAdicionar(btnAdicionar);
-           
-    }
-    
-    // Métodos auxiliares para padronização visual conforme a Identidade Visual
 
+    }
+
+    // Métodos auxiliares para padronização visual conforme a Identidade Visual
     private JLabel label(String texto, int x, int y) {
         JLabel lbl = new JLabel(texto);
         lbl.setFont(new Font("Segoe UI", Font.BOLD, 13));
@@ -356,19 +354,19 @@ public class TelaAgendamento_Cadastro extends JFrame {
         lbl.setBounds(x, y, 280, 20);
         return lbl;
     }
-    
+
     private void estilizarBotao(JButton btn) {
-        btn.setOpaque(true);            // Força o componente a ser opaco
-        btn.setContentAreaFilled(true); // Obriga o Swing a preencher a área com a cor de fundo
-        
-        btn.setBackground(CoresProjeto.ROSA); // Tom rosa padronizado do projeto
+        btn.setOpaque(true);
+        btn.setContentAreaFilled(true);
+
+        btn.setBackground(CoresProjeto.ROSA);
         btn.setForeground(CoresProjeto.BORDO);
         btn.setFont(new Font("Segoe UI", Font.BOLD, 12));
         btn.setBorder(BorderFactory.createLineBorder(CoresProjeto.BORDO, 1));
         btn.setFocusPainted(false);
         btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
-    
+
     private void estilizarCampoTexto(JTextField campo) {
         campo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         campo.setForeground(CoresProjeto.BORDO);
@@ -392,15 +390,14 @@ public class TelaAgendamento_Cadastro extends JFrame {
             @Override
             public void keyPressed(KeyEvent e) {
 
-                // ⬅️⬆️ não volta (primeiro campo)
                 if (e.getKeyCode() == KeyEvent.VK_UP
                         || e.getKeyCode() == KeyEvent.VK_LEFT) {
 
                     e.consume();
-                    // se não tiver anterior, pode ignorar ou manter foco
+
                     return;
                 }
-                // ENTER / ➡️ / ⬇️
+
                 if (e.getKeyCode() == KeyEvent.VK_ENTER
                         || e.getKeyCode() == KeyEvent.VK_DOWN
                         || e.getKeyCode() == KeyEvent.VK_RIGHT) {
@@ -418,7 +415,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
                         return;
                     }
 
-                    // ➡️⬇️ ENTER – ir para o próximo
                     moverFoco(e, txtSobrenome);
 
                 }
@@ -429,7 +425,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
             @Override
             public void keyPressed(KeyEvent e) {
 
-                // ⬅️⬆️ voltar para Nome
                 if (e.getKeyCode() == KeyEvent.VK_UP
                         || e.getKeyCode() == KeyEvent.VK_LEFT) {
 
@@ -438,7 +433,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
                     return;
                 }
 
-                // ENTER / ➡️ / ⬇️
                 if (e.getKeyCode() == KeyEvent.VK_ENTER
                         || e.getKeyCode() == KeyEvent.VK_DOWN
                         || e.getKeyCode() == KeyEvent.VK_RIGHT) {
@@ -854,7 +848,7 @@ public class TelaAgendamento_Cadastro extends JFrame {
                     throws BadLocationException {
 
                 if (!text.matches("\\d*")) {
-                    return; // só números
+                    return;
                 }
                 String atual = fb.getDocument().getText(0, fb.getDocument().getLength());
                 StringBuilder sb = new StringBuilder(atual);
@@ -996,6 +990,7 @@ public class TelaAgendamento_Cadastro extends JFrame {
 
                     String[] p = dataHora.split(" ");
 
+                    // Garante o parse estrito de datas (impede dias inválidos como 30/02)
                     DateTimeFormatter fData = DateTimeFormatter
                             .ofPattern("dd/MM/uuuu")
                             .withResolverStyle(java.time.format.ResolverStyle.STRICT);
@@ -1028,7 +1023,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
                 String fone = foneDigitado.replaceAll("[^0-9]", "");
                 String nomeServico = comboServicos.getSelectedItem().toString();
 
-                // 🔍 Buscar agendamento existente (mesmo telefone + data)
                 Agendamento agendamentoEncontrado = null;
 
                 AgendamentoDAO agendamentoDAO = new AgendamentoDAO();
@@ -1047,7 +1041,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
                     }
                 }
 
-                // ⚙️ Criar serviço (simulação)
                 Servico s = criarServicoPorNome(nomeServico);
 
                 if (s == null) {
@@ -1130,7 +1123,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
                         = agendamentoAtual.getItens()
                                 .get(agendamentoAtual.getItens().size() - 1);
 
-                //itemDAO.inserir(item);
                 agendamentoDAO.atualizarValorTotal(agendamentoAtual);
 
                 double totalCliente = 0;
@@ -1146,11 +1138,9 @@ public class TelaAgendamento_Cadastro extends JFrame {
                         String.format("R$ %.2f", totalCliente)
                 );
 
-                // Verifica se precisa perguntar o status (só pergunta se for novo OU se ainda estiver pendente)
                 if ("pendente".equalsIgnoreCase(agendamentoAtual.getStatusPagamento())) {
                     String statusPagamento = escolherStatus();
 
-                    // Só atualiza se o usuário realmente escolheu algo (evita que o usuário cancele e vire nulo)
                     if (statusPagamento != null && !statusPagamento.isEmpty()) {
 
                         agendamentoAtual.setStatusPagamento(statusPagamento);
@@ -1162,32 +1152,19 @@ public class TelaAgendamento_Cadastro extends JFrame {
                 }
                 atualizarTabela();
 
-                // Se o agendamento estiver como "pago", envia para o caixa
-                // (Se já estava pago antes, ele entra aqui e mantém o status)
                 if ("pago".equalsIgnoreCase(agendamentoAtual.getStatusPagamento())) {
 
                     adicionarAoCaixa();
-
-                } else {
-
                 }
 
                 Object[] opcoes = {"Sim", "Não"};
-
-                //getRootPane().setDefaultButton(null);
 
                 int resposta = JOptionPane.showConfirmDialog(
                         TelaAgendamento_Cadastro.this,
                         "Deseja adicionar mais um serviço para esta cliente",
                         "Adicionar Serviço",
                         JOptionPane.YES_NO_OPTION
-                // JOptionPane.QUESTION_MESSAGE,
-                //null,
-                //opcoes,
-                //opcoes[0] // padrão = SIM
                 );
-
-               // getRootPane().setDefaultButton(btnAdicionar);
 
                 if (resposta == JOptionPane.YES_OPTION) {
 
@@ -1228,7 +1205,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
 
         for (Agendamento ag : lista) {
 
-            // SOMENTE AGENDAMENTOS PAGOS
             if ("pago".equalsIgnoreCase(ag.getStatusPagamento())) {
 
                 for (ItemAgendamento item : ag.getItens()) {
@@ -1251,6 +1227,7 @@ public class TelaAgendamento_Cadastro extends JFrame {
 
                     }
 
+                    // Evita lançamentos duplicados no caixa para o mesmo agendamento
                     boolean jaExiste = caixaDAO.existeLancamento(
                             ag.getId_agendamento(),
                             serv.getNome_servico(),
@@ -1292,7 +1269,7 @@ public class TelaAgendamento_Cadastro extends JFrame {
         for (Agendamento a : listaAgendamentos) {
 
             if (a == ignorar) {
-                continue; // ignora o próprio agendamento
+                continue;
             }
 
             if (!a.getDataAgendamento().equals(data)) {
@@ -1302,6 +1279,7 @@ public class TelaAgendamento_Cadastro extends JFrame {
             LocalTime inicioExistente = a.getHoraInicio();
             LocalTime fimExistente = inicioExistente.plusMinutes(a.getDuracaoTotal());
 
+            // Verifica sobreposição de horários da cliente e da profissional
             boolean conflitoHorario
                     = hora.isBefore(fimExistente)
                     && fimNovo.isAfter(inicioExistente);
@@ -1353,8 +1331,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
         return null;
     }
 
-    //Estamos fazendo teste de conflitos de hora e datas
-    //para agendamentos de uma mesma cliente!  
     private Servico criarServicoPorNome(String nomeServico) {
         Servico s = new Servico();
         s.setNome_servico(nomeServico);
@@ -1548,7 +1524,7 @@ public class TelaAgendamento_Cadastro extends JFrame {
         );
 
         tabelaAgendamentos = new JTable(modeloTabela);
-        
+
         tabelaAgendamentos.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         tabelaAgendamentos.setForeground(CoresProjeto.BORDO);
         tabelaAgendamentos.setBackground(CoresProjeto.CINZA);
@@ -1557,50 +1533,43 @@ public class TelaAgendamento_Cadastro extends JFrame {
         tabelaAgendamentos.setShowGrid(true);
 
         tabelaAgendamentos.setRowHeight(28);
-        
+
         tabelaAgendamentos.getTableHeader().setFont(
-        new Font("Segoe UI", Font.BOLD, 12)
+                new Font("Segoe UI", Font.BOLD, 12)
         );
 
         tabelaAgendamentos.getTableHeader().setForeground(
-        CoresProjeto.BORDO
+                CoresProjeto.BORDO
         );
 
         tabelaAgendamentos.getTableHeader().setBackground(
-        CoresProjeto.ROSA_SUAVE
+                CoresProjeto.ROSA_SUAVE
         );
 
         tabelaAgendamentos.getTableHeader().setBorder(
-        BorderFactory.createLineBorder(CoresProjeto.BORDO, 1)
+                BorderFactory.createLineBorder(CoresProjeto.BORDO, 1)
         );
 
         tabelaAgendamentos.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        // Criar o renderizador CENTRALIZADO
         DefaultTableCellRenderer centralizado = new DefaultTableCellRenderer();
         centralizado.setHorizontalAlignment(SwingConstants.CENTER);
         centralizado.setForeground(CoresProjeto.BORDO);
         centralizado.setBackground(CoresProjeto.CINZA);
         centralizado.setFont(new Font("Segoe UI", Font.PLAIN, 12));
 
-        // Criar o renderizador para o cabeçalho 
         DefaultTableCellRenderer cabecalhoCentralizado
                 = (DefaultTableCellRenderer) tabelaAgendamentos.getTableHeader().getDefaultRenderer();
         cabecalhoCentralizado.setHorizontalAlignment(SwingConstants.CENTER);
 
-        // Criar o renderizador para a ESQUERDA (especial para valores)
         DefaultTableCellRenderer alinhadoEsquerda = new DefaultTableCellRenderer();
         alinhadoEsquerda.setHorizontalAlignment(SwingConstants.LEFT);
         alinhadoEsquerda.setForeground(CoresProjeto.BORDO);
         alinhadoEsquerda.setBackground(CoresProjeto.CINZA);
         alinhadoEsquerda.setFont(new Font("Segoe UI", Font.PLAIN, 12));
 
-        // Ajuste das colunas(Larguras)
-        // 1. Mude o modo de auto-dimensionamento para ALL_COLUMNS
-// 1. Permite o redimensionamento automático para preencher a largura total
         tabelaAgendamentos.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 
-        // 2. Define as larguras proporcionais para os 783px totais do scroll
         tabelaAgendamentos.getColumnModel().getColumn(0).setPreferredWidth(45);  // ID
         tabelaAgendamentos.getColumnModel().getColumn(1).setPreferredWidth(120); // Cliente
         tabelaAgendamentos.getColumnModel().getColumn(2).setPreferredWidth(160); // Serviço
@@ -1610,34 +1579,23 @@ public class TelaAgendamento_Cadastro extends JFrame {
         tabelaAgendamentos.getColumnModel().getColumn(6).setPreferredWidth(85);  // Valor (R$)
         tabelaAgendamentos.getColumnModel().getColumn(7).setPreferredWidth(98);  // Status
 
-        // Aplicação dos renderizadores (Alinhamento do Texto)
-        tabelaAgendamentos.getColumnModel().getColumn(0).setCellRenderer(centralizado);      // ID
-        tabelaAgendamentos.getColumnModel().getColumn(1).setCellRenderer(centralizado);      // Cliente
-        tabelaAgendamentos.getColumnModel().getColumn(2).setCellRenderer(centralizado);      // Serviço
-        tabelaAgendamentos.getColumnModel().getColumn(3).setCellRenderer(centralizado);      // Profissional
-        tabelaAgendamentos.getColumnModel().getColumn(4).setCellRenderer(centralizado);      // Data
-        tabelaAgendamentos.getColumnModel().getColumn(5).setCellRenderer(centralizado);      // Hora
-        tabelaAgendamentos.getColumnModel().getColumn(6).setCellRenderer(alinhadoEsquerda);  // Valor
-        tabelaAgendamentos.getColumnModel().getColumn(7).setCellRenderer(centralizado);      // Status
+        tabelaAgendamentos.getColumnModel().getColumn(0).setCellRenderer(centralizado); // ID
+        tabelaAgendamentos.getColumnModel().getColumn(1).setCellRenderer(centralizado); // Cliente
+        tabelaAgendamentos.getColumnModel().getColumn(2).setCellRenderer(centralizado); // Serviço
+        tabelaAgendamentos.getColumnModel().getColumn(3).setCellRenderer(centralizado); // Profissional
+        tabelaAgendamentos.getColumnModel().getColumn(4).setCellRenderer(centralizado); // Data
+        tabelaAgendamentos.getColumnModel().getColumn(5).setCellRenderer(centralizado); // Hora
+        tabelaAgendamentos.getColumnModel().getColumn(6).setCellRenderer(centralizado); // Valor
+        tabelaAgendamentos.getColumnModel().getColumn(7).setCellRenderer(centralizado); // Status
 
-        // Instanciação e estilização do Scroll usando a sua variável 'scroll'
         JScrollPane scroll = new JScrollPane(tabelaAgendamentos);
         scroll.setBorder(BorderFactory.createLineBorder(CoresProjeto.BORDO, 1));
-        
-        // Posição e tamanho final da tabela
+
         scroll.setBounds(32, 480, 783, 195);
         painelCorpo.add(scroll);
-        
+
     }
 
-   
-
-   /* private JTextField campo(int x, int y) {
-        JTextField c = new JTextField();
-        c.setBounds(x, y, 280, 35);
-        return c;
-    }
-*/
     private void foco(JComponent c) {
         EventQueue.invokeLater(() -> {
             c.requestFocusInWindow();
@@ -1646,7 +1604,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
             }
         });
     }
-    
 
     private void limparCampos() {
 

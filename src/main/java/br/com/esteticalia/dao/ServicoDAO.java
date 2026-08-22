@@ -24,8 +24,7 @@ public class ServicoDAO {
             ps.setString(2, servico.getDescricao_servico());
             ps.setDouble(3, servico.getValor_servico());
             ps.setInt(4, servico.getDuracao_servico());
-            ps.setBoolean(5, servico.getAtivo_servico());
-
+            ps.setBoolean(5, servico.isAtivo_servico());
             ps.executeUpdate();
 
         } catch (SQLException e) {

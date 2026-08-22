@@ -15,6 +15,7 @@ public class SistemaEsteticaLia {
                 }
             }
         } catch (Exception e) {
+            System.err.println("Erro ao carregar o LookAndFeel Nimbus: " + e.getMessage());
         }
 
         java.awt.EventQueue.invokeLater(() -> {

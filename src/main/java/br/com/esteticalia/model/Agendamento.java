@@ -5,8 +5,6 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.ArrayList;
 
-// Classe Agendamento - Etapa 3
-// Simulação de dados sem persistência em banco
 public class Agendamento {
 
     private int id_agendamento;

@@ -38,28 +38,25 @@ public class TelaLogin extends javax.swing.JFrame {
         txt_LoginUsuario.setBorder(javax.swing.BorderFactory.createLineBorder(CoresProjeto.ROSA, 1, true));
         txt_SenhaUsuario.setBorder(javax.swing.BorderFactory.createLineBorder(CoresProjeto.ROSA, 1, true));
 
-        // Define uma cor contrastante para o texto (Marrom escuro)
         txt_LoginUsuario.setForeground(new java.awt.Color(102, 50, 50));
         txt_SenhaUsuario.setForeground(new java.awt.Color(102, 50, 50));
 
-// Torna o cursor (o tracinho que pisca) visível
         txt_LoginUsuario.setCaretColor(new java.awt.Color(102, 50, 50));
         txt_SenhaUsuario.setCaretColor(new java.awt.Color(102, 50, 50));
 
-        // Garante que o cursor comece piscando no campo de Usuário
-// Garante que o cursor comece no campo de usuário
         txt_LoginUsuario.requestFocusInWindow();
 
-        // --- CONFIGURAÇÃO ÚNICA: CAMPO DE USUÁRIO (VERSÃO BARREIRA) ---
+        // --- NAVEGAÇÃO E VALIDAÇÃO: CAMPO DE USUÁRIO ---
+        // Seta para baixo: Pula direto para o campo de Senha
+        // Enter: Valida o campo (não aceita vazio/inválido) e transfere o foco se correto
         txt_LoginUsuario.addKeyListener(new java.awt.event.KeyAdapter() {
             @Override
             public void keyPressed(java.awt.event.KeyEvent e) {
-                // SETA PARA BAIXO: Pula para a senha (livre)
+
                 if (e.getKeyCode() == java.awt.event.KeyEvent.VK_DOWN) {
                     txt_SenhaUsuario.requestFocus();
                 }
 
-                // ENTER: Validação Restritiva
                 if (e.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER) {
                     String textoUsuario = txt_LoginUsuario.getText().trim();
 
@@ -69,11 +66,11 @@ public class TelaLogin extends javax.swing.JFrame {
 
                     } else if (textoUsuario.equalsIgnoreCase("Lia")
                             || textoUsuario.equalsIgnoreCase("Funcionario")) {
-                        // SÓ AQUI ele permite passar para a senha
+
                         txt_SenhaUsuario.requestFocus();
 
                     } else {
-                        // NOME ERRADO: Ele não chama o efetuarLogin(), ele barra aqui mesmo!
+
                         JOptionPane.showMessageDialog(null, "Usuário não reconhecido!");
                         java.awt.EventQueue.invokeLater(() -> {
                             txt_LoginUsuario.requestFocusInWindow();
@@ -87,15 +84,18 @@ public class TelaLogin extends javax.swing.JFrame {
         btn_LoginUsuario.addActionListener(new java.awt.event.ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent e) {
-                efetuarLogin(); // Isso faz o botão funcionar e tira o sombreado!
+                efetuarLogin();
             }
         });
 
+        // --- NAVEGAÇÃO: CAMPO DE SENHA ---
+        // Seta para cima: Retorna ao campo de Usuário
+        // Enter: Dispara a tentativa de login
         txt_SenhaUsuario.addKeyListener(new java.awt.event.KeyAdapter() {
             @Override
             public void keyPressed(java.awt.event.KeyEvent e) {
                 if (e.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER) {
-                    efetuarLogin(); // Isso faz o Enter na senha funcionar!
+                    efetuarLogin();
                 }
                 if (e.getKeyCode() == java.awt.event.KeyEvent.VK_UP) {
                     txt_LoginUsuario.requestFocus();
@@ -103,14 +103,13 @@ public class TelaLogin extends javax.swing.JFrame {
             }
         });
 
-    } // ESTA É A CHAVE QUE FECHA O CONSTRUTOR (TUDO DEVE ESTAR ACIMA DELA)
+    }
 
     private void efetuarLogin() {
         String usuario = txt_LoginUsuario.getText().trim();
         String senha = new String(txt_SenhaUsuario.getPassword());
 
-        /// Campo usuário vazio
-    if (usuario.isEmpty()) {
+        if (usuario.isEmpty()) {
             JOptionPane.showMessageDialog(
                     this, "O campo Usuário não pode estar vazio!"
             );
@@ -118,7 +117,6 @@ public class TelaLogin extends javax.swing.JFrame {
             return;
         }
 
-        // Se o nome estiver preenchido mas a senha estiver vazia
         if (senha.isEmpty()) {
             JOptionPane.showMessageDialog(
                     this, "O campo Senha não pode estar vazio!"
@@ -127,8 +125,6 @@ public class TelaLogin extends javax.swing.JFrame {
             return;
         }
 
-        // Validação Final de Credenciais
-        // Login da administradora
         if (usuario.equalsIgnoreCase("Lia") && senha.equals("123")) {
             TelaAgendamento_Cadastro tela3
                     = new TelaAgendamento_Cadastro(usuario);
@@ -137,7 +133,6 @@ public class TelaLogin extends javax.swing.JFrame {
 
             this.dispose();
 
-            // Login do funcionário  
         } else if (usuario.equalsIgnoreCase("Funcionario")
                 && senha.equals("123")) {
 
@@ -149,7 +144,6 @@ public class TelaLogin extends javax.swing.JFrame {
             this.dispose();
 
         } else {
-            // Caso o usuário clique no botão com um nome que não seja "Lia"
             JOptionPane.showMessageDialog(this, "Usuário ou Senha incorretos!");
             java.awt.EventQueue.invokeLater(() -> {
                 txt_LoginUsuario.requestFocusInWindow();

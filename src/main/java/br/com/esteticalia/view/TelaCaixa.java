@@ -67,23 +67,24 @@ public class TelaCaixa extends JFrame {
         // =========================================================
         // 2. COMPONENTES DESLOCADOS PARA BAIXO (Y alterado)
         // =========================================================
-
         // Título Centralizado
         JLabel lblTitulo = new JLabel("Gestão Financeira");
         lblTitulo.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, 28));
         lblTitulo.setForeground(CoresProjeto.BORDO);
-        lblTitulo.setBounds(230, 65, 450, 40); // Desceu de 20 para 65
+        lblTitulo.setBounds(0, 55, 780, 40); // Desceu de 20 para 65
+        lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
         painelCorpo.add(lblTitulo);
 
         // Label e Campo de Busca
         JLabel lblBuscar = new JLabel("Buscar movimentação:");
-        lblBuscar.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        lblBuscar.setFont(new Font("Segoe UI", Font.BOLD, 15));
         lblBuscar.setForeground(CoresProjeto.BORDO);
-        lblBuscar.setBounds(32, 120, 160, 25); // Desceu de 70 para 120
+        lblBuscar.setBounds(52, 125, 190, 30); // Desceu de 70 para 120
+        lblBuscar.setHorizontalAlignment(SwingConstants.RIGHT);
         painelCorpo.add(lblBuscar);
 
         txtBuscar = new JTextField();
-        txtBuscar.setBounds(190, 118, 350, 28); // Desceu de 68 para 118
+        txtBuscar.setBounds(252, 125, 280, 30); // Desceu de 68 para 118
         estilizarCampoTexto(txtBuscar);
         painelCorpo.add(txtBuscar);
 
@@ -143,25 +144,25 @@ public class TelaCaixa extends JFrame {
                 } else {
                     setText("");
                 }
-                setHorizontalAlignment(SwingConstants.RIGHT);
+                setHorizontalAlignment(SwingConstants.CENTER);
             }
         };
-        
+
         valorRenderer.setBackground(CoresProjeto.CINZA);
         valorRenderer.setOpaque(true);
 
         // Proporção e largura das colunas
-        tabelaCaixa.getColumnModel().getColumn(0).setPreferredWidth(35);  
-        tabelaCaixa.getColumnModel().getColumn(1).setPreferredWidth(110); 
-        tabelaCaixa.getColumnModel().getColumn(2).setPreferredWidth(170); 
-        tabelaCaixa.getColumnModel().getColumn(3).setPreferredWidth(110); 
-        tabelaCaixa.getColumnModel().getColumn(4).setPreferredWidth(95);  
-        tabelaCaixa.getColumnModel().getColumn(5).setPreferredWidth(75);  
-        tabelaCaixa.getColumnModel().getColumn(6).setPreferredWidth(85);  
-        tabelaCaixa.getColumnModel().getColumn(7).setPreferredWidth(65);  
+        tabelaCaixa.getColumnModel().getColumn(0).setPreferredWidth(35);
+        tabelaCaixa.getColumnModel().getColumn(1).setPreferredWidth(110);
+        tabelaCaixa.getColumnModel().getColumn(2).setPreferredWidth(170);
+        tabelaCaixa.getColumnModel().getColumn(3).setPreferredWidth(110);
+        tabelaCaixa.getColumnModel().getColumn(4).setPreferredWidth(95);
+        tabelaCaixa.getColumnModel().getColumn(5).setPreferredWidth(75);
+        tabelaCaixa.getColumnModel().getColumn(6).setPreferredWidth(85);
+        tabelaCaixa.getColumnModel().getColumn(7).setPreferredWidth(65);
 
         for (int i = 0; i < 8; i++) {
-            if (i != 4) { 
+            if (i != 4) {
                 tabelaCaixa.getColumnModel().getColumn(i).setCellRenderer(centralizado);
             }
         }
@@ -169,12 +170,12 @@ public class TelaCaixa extends JFrame {
 
         // Scroll da Tabela - Deslocado para baixo e altura ajustada
         JScrollPane scroll = new JScrollPane(tabelaCaixa);
-        
+
         // ADICIONE ESTAS DUAS LINHAS AQUI:
         tabelaCaixa.setBackground(CoresProjeto.CINZA);
         scroll.getViewport().setOpaque(true);
         scroll.getViewport().setBackground(CoresProjeto.CINZA);
-        
+
         scroll.setBounds(32, 165, 780, 362); // Desceu para Y=160 (antes era 110) e Altura=390
         scroll.setBorder(BorderFactory.createLineBorder(CoresProjeto.BORDO, 1));
         painelCorpo.add(scroll);
@@ -182,7 +183,6 @@ public class TelaCaixa extends JFrame {
         // =========================================================
         // 3. TOTAIS E BOTÕES INFERIORES DESLOCADOS PARA BAIXO
         // =========================================================
-
         lblEntradas = new JLabel("Entradas: R$ 0,00");
         lblEntradas.setFont(new Font("Segoe UI", Font.BOLD, 14));
         lblEntradas.setForeground(new Color(0, 130, 0));
@@ -220,6 +220,7 @@ public class TelaCaixa extends JFrame {
         painelCorpo.add(lblValor);
 
         txtValorSaida = new JTextField();
+        txtValorSaida.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtValorSaida.setBounds(380, 608, 120, 28);
         estilizarCampoTexto(txtValorSaida);
         painelCorpo.add(txtValorSaida);
@@ -228,11 +229,11 @@ public class TelaCaixa extends JFrame {
         btnRegistrarSaida = new JButton("Registrar Saída");
         btnRegistrarSaida.setBounds(515, 607, 150, 30);
         estilizarBotao(btnRegistrarSaida);
-        
+
         painelCorpo.add(btnRegistrarSaida);
-        
+
         btnRegistrarSaida.addActionListener(e -> registrarSaida());
-        
+
         carregarCaixaDoBanco();
         carregarTabela();
     }
@@ -306,10 +307,11 @@ public class TelaCaixa extends JFrame {
         listaCaixaBanco = caixaDAO.listarTodos();
     }
 
-    private void carregarTabela() {
+// Preenche o modelo da tabela a partir de qualquer lista recebida (Banco ou Busca)
+    private void preencherTabela(List<Caixa> lista) {
         modeloCaixa.setRowCount(0);
 
-        for (Caixa caixa : listaCaixaBanco) {
+        for (Caixa caixa : lista) {
             modeloCaixa.addRow(new Object[]{
                 caixa.getId_caixa(),
                 caixa.getAgendamento() != null ? caixa.getAgendamento().getNomeCliente() : "",
@@ -327,27 +329,22 @@ public class TelaCaixa extends JFrame {
         atualizarResumoFinanceiro();
     }
 
+    private void carregarTabela() {
+        preencherTabela(listaCaixaBanco);
+    }
+
     private void filtrarMovimentacoes() {
         String buscar = txtBuscar.getText().trim();
-        CaixaDAO caixaDAO = new CaixaDAO();
-        List<Caixa> resultados = caixaDAO.buscar(buscar);
 
-        modeloCaixa.setRowCount(0);
-
-        for (Caixa caixa : resultados) {
-            modeloCaixa.addRow(new Object[]{
-                caixa.getId_caixa(),
-                caixa.getAgendamento() != null ? caixa.getAgendamento().getNomeCliente() : "",
-                caixa.getDescricao(),
-                caixa.getProfissional() != null ? caixa.getProfissional().getNome_prof() : "",
-                caixa.getValor_caixa(),
-                caixa.getTipo_caixa(),
-                caixa.getAgendamento() != null ? caixa.getAgendamento().getDataAgendamento() : "",
-                caixa.getAgendamento() != null ? caixa.getAgendamento().getHoraInicio() : ""
-            });
+        if (buscar.isEmpty()) {
+            // Se a busca estiver vazia, recarrega a lista do banco ou usa a lista em memória
+            carregarTabela();
+        } else {
+            // Busca no banco e usa o método preencherTabela
+            CaixaDAO caixaDAO = new CaixaDAO();
+            List<Caixa> resultados = caixaDAO.buscar(buscar);
+            preencherTabela(resultados);
         }
-
-        atualizarResumoFinanceiro();
     }
 
     // --- MÉTODOS DE ESTILIZAÇÃO VISUAL ---
@@ -384,8 +381,8 @@ public class TelaCaixa extends JFrame {
 
                 label.setHorizontalAlignment(SwingConstants.CENTER);
                 label.setFont(new Font("Segoe UI", Font.BOLD, 12));
-                
-                label.setBackground(CoresProjeto.CINZA); 
+
+                label.setBackground(CoresProjeto.CINZA);
                 label.setForeground(CoresProjeto.BORDO);
                 label.setBorder(BorderFactory.createMatteBorder(1, 1, 1, 1, CoresProjeto.BORDO));
 

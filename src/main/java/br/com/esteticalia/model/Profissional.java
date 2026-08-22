@@ -19,6 +19,9 @@ public class Profissional {
 
     public Profissional(String nome_prof,
             String sobrenome_prof,
+            String endereco_prof,
+            String fone_prof,
+            String email_prof,
             String cpf_prof,
             String especialidade_prof,
             double percentual_comissao,
@@ -26,6 +29,9 @@ public class Profissional {
 
         this.nome_prof = nome_prof;
         this.sobrenome_prof = sobrenome_prof;
+        this.endereco_prof = endereco_prof;
+        this.fone_prof = fone_prof;
+        this.email_prof = email_prof;
         this.cpf_prof = cpf_prof;
         this.especialidade_prof = especialidade_prof;
         this.percentual_comissao = percentual_comissao;

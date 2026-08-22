@@ -21,8 +21,7 @@ public class CaixaDAO {
         VALUES (?, ?, ?, ?, ?)
         """;
 
-        try (Connection conexao = Conexao.conectar(); 
-             PreparedStatement ps = conexao.prepareStatement(sql)) {
+        try (Connection conexao = Conexao.conectar(); PreparedStatement ps = conexao.prepareStatement(sql)) {
 
             if (caixa.getProfissional() != null && caixa.getProfissional().getId_profissional() > 0) {
                 ps.setInt(1, caixa.getProfissional().getId_profissional());
@@ -60,8 +59,7 @@ public class CaixaDAO {
                   )
             """;
 
-        try (Connection conexao = Conexao.conectar(); 
-             PreparedStatement ps = conexao.prepareStatement(sql)) {
+        try (Connection conexao = Conexao.conectar(); PreparedStatement ps = conexao.prepareStatement(sql)) {
 
             ps.setInt(1, idAgendamento);
             ps.setString(2, descricao);
@@ -110,9 +108,7 @@ public class CaixaDAO {
              ORDER BY c.id_caixa DESC;
         """;
 
-        try (Connection conexao = Conexao.conectar(); 
-             PreparedStatement ps = conexao.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (Connection conexao = Conexao.conectar(); PreparedStatement ps = conexao.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
                 Caixa caixa = new Caixa();
@@ -183,8 +179,7 @@ public class CaixaDAO {
            ORDER BY c.id_caixa DESC
         """;
 
-        try (Connection conexao = Conexao.conectar(); 
-             PreparedStatement ps = conexao.prepareStatement(sql)) {
+        try (Connection conexao = Conexao.conectar(); PreparedStatement ps = conexao.prepareStatement(sql)) {
 
             String busca = "%" + texto.trim().toLowerCase() + "%";
             ps.setString(1, busca);
