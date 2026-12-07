@@ -11,7 +11,7 @@ public class Conexao {
 
     private static final String USUARIO = "root";
 
-    private static final String SENHA = "z6/j2";
+    private static final String SENHA = "SUA_SENHA_AQUI";
 
     public static Connection conectar() {
 
