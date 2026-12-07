@@ -6,8 +6,6 @@ import javax.swing.JOptionPane;
 
 public class TelaLogin extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaLogin.class.getName());
-
     public TelaLogin() {
         initComponents();
 
@@ -45,6 +43,15 @@ public class TelaLogin extends javax.swing.JFrame {
         txt_SenhaUsuario.setCaretColor(new java.awt.Color(102, 50, 50));
 
         txt_LoginUsuario.requestFocusInWindow();
+
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowOpened(java.awt.event.WindowEvent e) {
+                txt_LoginUsuario.setText("");
+                txt_SenhaUsuario.setText("");
+                txt_LoginUsuario.requestFocusInWindow();
+            }
+        });
 
         // --- NAVEGAÇÃO E VALIDAÇÃO: CAMPO DE USUÁRIO ---
         // Seta para baixo: Pula direto para o campo de Senha

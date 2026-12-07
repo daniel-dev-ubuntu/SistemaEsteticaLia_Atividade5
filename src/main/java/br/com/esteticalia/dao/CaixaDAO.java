@@ -36,7 +36,16 @@ public class CaixaDAO {
             }
 
             ps.setString(3, caixa.getDescricao());
-            ps.setString(4, caixa.getTipo_caixa());
+
+            String tipoNormalizado = caixa.getTipo_caixa() == null
+                    ? "saida"
+                    : caixa.getTipo_caixa().trim().toLowerCase();
+            if (tipoNormalizado.startsWith("sa")) { // cobre "saída", "saida", "saidas"...
+                tipoNormalizado = "saida";
+            } else if (tipoNormalizado.startsWith("en")) { // cobre "entrada", "entradas"...
+                tipoNormalizado = "entrada";
+            }
+            ps.setString(4, tipoNormalizado);
             ps.setDouble(5, caixa.getValor_caixa());
 
             ps.executeUpdate();

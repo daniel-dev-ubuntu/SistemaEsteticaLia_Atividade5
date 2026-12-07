@@ -23,6 +23,9 @@ public class TelaCaixa extends JFrame {
     private JTextField txtValorSaida;
     private JButton btnRegistrarSaida;
     private JTable tabelaCaixa;
+    private JLabel lblValorEntradas;
+    private JLabel lblValorSaidas;
+    private JLabel lblValorSaldo;
 
     public TelaCaixa(String usuario) {
 
@@ -55,18 +58,13 @@ public class TelaCaixa extends JFrame {
         painelCorpo.setBounds(180, 0, 844, 768);
         add(painelCorpo);
 
-        // =========================================================
-        // 1. CABEÇALHO SUPERIOR DO CORPO (Cinza com contorno Rosa)
-        // =========================================================
+        // CABEÇALHO SUPERIOR DO CORPO (Cinza com contorno Rosa)
         JPanel cabecalhoCorpo = new JPanel();
         cabecalhoCorpo.setBounds(0, 0, 844, 45);
         cabecalhoCorpo.setBackground(CoresProjeto.CINZA); // Tom de cinza
         cabecalhoCorpo.setBorder(BorderFactory.createLineBorder(CoresProjeto.ROSA, 1)); // Contorno rosa
         painelCorpo.add(cabecalhoCorpo);
 
-        // =========================================================
-        // 2. COMPONENTES DESLOCADOS PARA BAIXO (Y alterado)
-        // =========================================================
         // Título Centralizado
         JLabel lblTitulo = new JLabel("Gestão Financeira");
         lblTitulo.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, 28));
@@ -79,12 +77,12 @@ public class TelaCaixa extends JFrame {
         JLabel lblBuscar = new JLabel("Buscar movimentação:");
         lblBuscar.setFont(new Font("Segoe UI", Font.BOLD, 15));
         lblBuscar.setForeground(CoresProjeto.BORDO);
-        lblBuscar.setBounds(52, 125, 190, 30); // Desceu de 70 para 120
+        lblBuscar.setBounds(52, 125, 190, 30); 
         lblBuscar.setHorizontalAlignment(SwingConstants.RIGHT);
         painelCorpo.add(lblBuscar);
 
         txtBuscar = new JTextField();
-        txtBuscar.setBounds(252, 125, 280, 30); // Desceu de 68 para 118
+        txtBuscar.setBounds(252, 125, 280, 30); 
         estilizarCampoTexto(txtBuscar);
         painelCorpo.add(txtBuscar);
 
@@ -168,38 +166,53 @@ public class TelaCaixa extends JFrame {
         }
         tabelaCaixa.getColumnModel().getColumn(4).setCellRenderer(valorRenderer);
 
-        // Scroll da Tabela - Deslocado para baixo e altura ajustada
+        // Scroll da Tabela 
         JScrollPane scroll = new JScrollPane(tabelaCaixa);
 
-        // ADICIONE ESTAS DUAS LINHAS AQUI:
         tabelaCaixa.setBackground(CoresProjeto.CINZA);
         scroll.getViewport().setOpaque(true);
         scroll.getViewport().setBackground(CoresProjeto.CINZA);
 
-        scroll.setBounds(32, 165, 780, 362); // Desceu para Y=160 (antes era 110) e Altura=390
+        scroll.setBounds(32, 165, 780, 362); 
         scroll.setBorder(BorderFactory.createLineBorder(CoresProjeto.BORDO, 1));
         painelCorpo.add(scroll);
 
-        // =========================================================
-        // 3. TOTAIS E BOTÕES INFERIORES DESLOCADOS PARA BAIXO
-        // =========================================================
-        lblEntradas = new JLabel("Entradas: R$ 0,00");
+        // TOTAIS 
+        lblEntradas = new JLabel("Entradas: R$");
         lblEntradas.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        lblEntradas.setForeground(new Color(0, 130, 0));
-        lblEntradas.setBounds(32, 570, 220, 25);
+        lblEntradas.setForeground(CoresProjeto.BORDO);
+        lblEntradas.setBounds(32, 570, 98, 25);
         painelCorpo.add(lblEntradas);
 
-        lblSaidas = new JLabel("Saídas: R$ 0,00");
+        lblValorEntradas = new JLabel("0,00");
+        lblValorEntradas.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        lblValorEntradas.setForeground(CoresProjeto.ENTRADA_TEXTO);
+        lblValorEntradas.setBounds(132, 570, 120, 25);
+        painelCorpo.add(lblValorEntradas);
+
+        lblSaidas = new JLabel("Saídas: R$");
         lblSaidas.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        lblSaidas.setForeground(Color.RED);
-        lblSaidas.setBounds(32, 600, 220, 25);
+        lblSaidas.setForeground(CoresProjeto.BORDO);
+        lblSaidas.setBounds(32, 600, 98, 25);
         painelCorpo.add(lblSaidas);
 
-        lblSaldo = new JLabel("Saldo: R$ 0,00");
+        lblValorSaidas = new JLabel("0,00");
+        lblValorSaidas.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        lblValorSaidas.setForeground(CoresProjeto.SAIDA_TEXTO);
+        lblValorSaidas.setBounds(132, 600, 120, 25);
+        painelCorpo.add(lblValorSaidas);
+
+        lblSaldo = new JLabel("Saldo: R$");
         lblSaldo.setFont(new Font("Segoe UI", Font.BOLD, 16));
         lblSaldo.setForeground(CoresProjeto.BORDO);
-        lblSaldo.setBounds(32, 630, 220, 30);
+        lblSaldo.setBounds(32, 630, 92, 30);
         painelCorpo.add(lblSaldo);
+
+        lblValorSaldo = new JLabel("0,00");
+        lblValorSaldo.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        lblValorSaldo.setForeground(CoresProjeto.SALDO_TEXTO);
+        lblValorSaldo.setBounds(126, 630, 130, 30);
+        painelCorpo.add(lblValorSaldo);
 
         // Lançamento de Saídas
         JLabel lblDescricao = new JLabel("Descrição:");
@@ -283,7 +296,7 @@ public class TelaCaixa extends JFrame {
         txtDescricaoSaida.requestFocus();
     }
 
-    private void atualizarResumoFinanceiro() {
+   private void atualizarResumoFinanceiro() {
         double totalEntradas = 0;
         double totalSaidas = 0;
 
@@ -297,9 +310,19 @@ public class TelaCaixa extends JFrame {
 
         double saldo = totalEntradas - totalSaidas;
 
-        lblEntradas.setText(String.format("Entradas: R$ %.2f", totalEntradas).replace(".", ","));
-        lblSaidas.setText(String.format("Saídas: R$ %.2f", totalSaidas).replace(".", ","));
-        lblSaldo.setText(String.format("Saldo: R$ %.2f", saldo).replace(".", ","));
+        lblValorEntradas.setText(String.format("%.2f", totalEntradas).replace(".", ","));
+        lblValorEntradas.setForeground(CoresProjeto.ENTRADA_TEXTO);
+
+        lblValorSaidas.setText(String.format("%.2f", totalSaidas).replace(".", ","));
+        lblValorSaidas.setForeground(CoresProjeto.SAIDA_TEXTO);
+
+        if (saldo < 0) {
+            lblValorSaldo.setText(String.format("-%.2f", Math.abs(saldo)).replace(".", ","));
+            lblValorSaldo.setForeground(CoresProjeto.SAIDA_TEXTO);
+        } else {
+            lblValorSaldo.setText(String.format("%.2f", saldo).replace(".", ","));
+            lblValorSaldo.setForeground(CoresProjeto.SALDO_TEXTO);
+        }
     }
 
     private void carregarCaixaDoBanco() {
@@ -330,6 +353,8 @@ public class TelaCaixa extends JFrame {
     }
 
     private void carregarTabela() {
+        CaixaDAO caixaDAO = new CaixaDAO();
+        listaCaixaBanco = caixaDAO.listarTodos();
         preencherTabela(listaCaixaBanco);
     }
 
@@ -337,7 +362,7 @@ public class TelaCaixa extends JFrame {
         String buscar = txtBuscar.getText().trim();
 
         if (buscar.isEmpty()) {
-            // Se a busca estiver vazia, recarrega a lista do banco ou usa a lista em memória
+            // Se a busca estiver vazia, recarrega a lista completa direto do banco
             carregarTabela();
         } else {
             // Busca no banco e usa o método preencherTabela

@@ -166,8 +166,10 @@ public class TelaProfissionais extends JFrame {
         tabela.getColumnModel().getColumn(2).setCellRenderer(centralizado);
         tabela.getColumnModel().getColumn(3).setCellRenderer(centralizado);
         tabela.getColumnModel().getColumn(4).setCellRenderer(centralizado);
-        tabela.getColumnModel().getColumn(5).setCellRenderer(centralizado);
-        tabela.getColumnModel().getColumn(6).setCellRenderer(centralizado);
+        tabela.getColumnModel().getColumn(5).setCellRenderer(centralizado);       
+        tabela.getColumnModel().getColumn(6).setCellRenderer(
+                CoresProjeto.criarRendererStatusProfissional()
+        );
 
         JScrollPane scroll = new JScrollPane(tabela);
         scroll.setBounds(32, 165, 780, 550);

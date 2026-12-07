@@ -3,7 +3,6 @@ package br.com.esteticalia.view;
 import br.com.esteticalia.dao.AgendamentoDAO;
 import br.com.esteticalia.dao.CaixaDAO;
 import br.com.esteticalia.dao.ClienteDAO;
-import br.com.esteticalia.dao.ItemAgendamentoDAO;
 import br.com.esteticalia.dao.ProfissionalDAO;
 import br.com.esteticalia.model.Agendamento;
 import br.com.esteticalia.model.Caixa;
@@ -36,9 +35,9 @@ public class TelaAgendamento_Cadastro extends JFrame {
     private JCheckBox chkFidelidade;
     private boolean cadastroCompleto = false;
     private boolean buscaPorEmail = false;
+
     // Combos
     private JComboBox<String> comboServicos;
-    // private JComboBox<String> comboProfissional;
 
     // Tabela
     private JTable tabelaAgendamentos;
@@ -976,7 +975,7 @@ public class TelaAgendamento_Cadastro extends JFrame {
 
                 }
 
-                // SÓ AGORA VOCÊ SEGUE COM A VALIDAÇÃO
+                // SEGUE COM A VALIDAÇÃO
                 if (!dataHora.matches("\\d{2}/\\d{2}/\\d{4}\\s\\d{2}:\\d{2}")) {
                     JOptionPane.showMessageDialog(null, "Data inválida!");
                     foco(txtDataCad);
@@ -1117,12 +1116,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
 
                 }
 
-                ItemAgendamentoDAO itemDAO = new ItemAgendamentoDAO();
-
-                ItemAgendamento item
-                        = agendamentoAtual.getItens()
-                                .get(agendamentoAtual.getItens().size() - 1);
-
                 agendamentoDAO.atualizarValorTotal(agendamentoAtual);
 
                 double totalCliente = 0;
@@ -1157,8 +1150,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
                     adicionarAoCaixa();
                 }
 
-                Object[] opcoes = {"Sim", "Não"};
-
                 int resposta = JOptionPane.showConfirmDialog(
                         TelaAgendamento_Cadastro.this,
                         "Deseja adicionar mais um serviço para esta cliente",
@@ -1175,8 +1166,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
 
                     });
 
-                    return;
-
                 } else {
 
                     EventQueue.invokeLater(() -> {
@@ -1185,8 +1174,6 @@ public class TelaAgendamento_Cadastro extends JFrame {
                         txtNome.requestFocusInWindow();
 
                     });
-
-                    return;
 
                 }
 
@@ -1586,7 +1573,10 @@ public class TelaAgendamento_Cadastro extends JFrame {
         tabelaAgendamentos.getColumnModel().getColumn(4).setCellRenderer(centralizado); // Data
         tabelaAgendamentos.getColumnModel().getColumn(5).setCellRenderer(centralizado); // Hora
         tabelaAgendamentos.getColumnModel().getColumn(6).setCellRenderer(centralizado); // Valor
-        tabelaAgendamentos.getColumnModel().getColumn(7).setCellRenderer(centralizado); // Status
+
+        CoresProjeto.aplicarGradeTabela(tabelaAgendamentos);
+        tabelaAgendamentos.getColumnModel().getColumn(7)
+                .setCellRenderer(CoresProjeto.criarRendererStatus()); // Status
 
         JScrollPane scroll = new JScrollPane(tabelaAgendamentos);
         scroll.setBorder(BorderFactory.createLineBorder(CoresProjeto.BORDO, 1));

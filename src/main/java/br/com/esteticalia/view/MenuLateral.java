@@ -71,6 +71,29 @@ public class MenuLateral extends JPanel {
         btnEditarComissao.setBounds(10, 280, 160, 30);
         estilizarBotao(btnEditarComissao);
         add(btnEditarComissao);
+        
+        // --- BOTÃO SAIR DO SISTEMA (RETORNO AO LOGIN) ---
+        JButton btnSairSistema = new JButton("Sair do Sistema");
+        btnSairSistema.setBounds(10, 690, 160, 32);
+        estilizarBotao(btnSairSistema);
+        add(btnSairSistema);
+
+        btnSairSistema.addActionListener(e -> {
+            int opcao = JOptionPane.showConfirmDialog(
+                    telaAtual,
+                    "Deseja realmente sair e voltar para a tela de login?",
+                    "Sair do Sistema",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            if (opcao == JOptionPane.YES_OPTION) {
+                TelaLogin telaLogin = new TelaLogin();
+                telaLogin.setVisible(true);
+                if (telaAtual != null) {
+                    telaAtual.dispose();
+                }
+            }
+        });
 
         // --- EVENTOS DE CLIQUE (NAVEGAÇÃO) ---
         lblAgendamento.addMouseListener(new MouseAdapter() {
