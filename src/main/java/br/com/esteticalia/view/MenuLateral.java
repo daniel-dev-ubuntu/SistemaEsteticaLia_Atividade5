@@ -1,82 +1,97 @@
 package br.com.esteticalia.view;
 
 import br.com.esteticalia.util.CoresProjeto;
+import br.com.esteticalia.util.ResponsividadeLayout;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
 public class MenuLateral extends JPanel {
 
+    private JPanel painelConteudo;
+    private JPanel painelRodape;
+    private JLabel titulo;
+    private JLabel lblAgendamento;
+    private JLabel lblProfissionais;
+    private JLabel lblCaixa;
     private JButton btnNovoProfissional;
     private JButton btnEditarComissao;
     private JButton btnAlterarStatus;
+    private JButton btnSairSistema;
     private String usuario;
 
-    // Cores para o Menu
-    private final Color COR_TEXTO_ATIVO = new Color(211, 47, 47); // Vermelho/Rosa em destaque (#D32F2F)
+    private Font fonteTituloBase;
+    private Font fonteLabelAtivoBase;
+    private Font fonteLabelInativoBase;
+    private Font fonteBotaoBase;
+
+    private final Color COR_TEXTO_ATIVO = new Color(211, 47, 47);
     private final Color COR_TEXTO_INATIVO = CoresProjeto.BORDO;
 
-    // --- CONSTRUTOR 1: Antigo (para manter compatibilidade se chamado sem o 3º parâmetro) ---
     public MenuLateral(JFrame telaAtual, String usuario) {
         this(telaAtual, usuario, "Agendamentos");
     }
 
-    // --- CONSTRUTOR 2: Novo (recebe a tela ativa dinamicamente) ---
     public MenuLateral(JFrame telaAtual, String usuario, String telaAtiva) {
-
         this.usuario = usuario;
-        boolean ehAdministradora = usuario.equalsIgnoreCase("Lia");
+        boolean ehAdministradora = usuario != null && usuario.equalsIgnoreCase("Lia");
 
-        setLayout(null);
+        setLayout(new BorderLayout());
         setBackground(CoresProjeto.ROSA_SUAVE);
-        setBounds(0, 0, 180, 768);
+        setPreferredSize(new Dimension(180, 768));
         setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, CoresProjeto.ROSA));
 
-        // Título ESTÉTICA LIA
-        JLabel titulo = new JLabel("ESTÉTICA LIA");
-        titulo.setBounds(20, 20, 160, 30);
+        painelConteudo = new JPanel(null);
+        painelConteudo.setOpaque(false);
+        add(painelConteudo, BorderLayout.CENTER);
+
+        painelRodape = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
+        painelRodape.setOpaque(false);
+
+        btnSairSistema = new JButton("Sair do Sistema");
+        btnSairSistema.setPreferredSize(new Dimension(160, 32));
+        estilizarBotao(btnSairSistema);
+        painelRodape.add(btnSairSistema);
+        add(painelRodape, BorderLayout.SOUTH);
+
+        titulo = new JLabel("ESTÉTICA LIA");
         titulo.setFont(new Font("Segoe UI", Font.BOLD, 16));
         titulo.setForeground(CoresProjeto.BORDO);
-        add(titulo);
+        painelConteudo.add(titulo);
 
-        // --- VERIFICAÇÃO DE QUAL TELA ESTÁ ATIVA ---
         boolean isAgendamentosAtivo = telaAtiva.equalsIgnoreCase("Agendamentos");
         boolean isProfissionaisAtivo = telaAtiva.equalsIgnoreCase("Profissionais");
         boolean isCaixaAtivo = telaAtiva.equalsIgnoreCase("Caixa");
 
-        // --- TÍTULOS CLICÁVEIS (COM SÍMBOLOS SEGUROS) ---
-        JLabel lblAgendamento = criarLabelClicavel("\u25A3  Agendamentos", 20, 55, isAgendamentosAtivo);
-        JLabel lblProfissionais = criarLabelClicavel("\u2702  Profissionais", 20, 95, isProfissionaisAtivo);
+        lblAgendamento = criarLabelClicavel("\u25A3  Agendamentos", isAgendamentosAtivo);
+        lblProfissionais = criarLabelClicavel("\u2702  Profissionais", isProfissionaisAtivo);
         lblProfissionais.setVisible(ehAdministradora);
 
-        JLabel lblCaixa = criarLabelClicavel("\uFF04  Caixa", 20, 135, isCaixaAtivo);
+        lblCaixa = criarLabelClicavel("\uFF04  Caixa", isCaixaAtivo);
         lblCaixa.setVisible(ehAdministradora);
 
-        add(lblAgendamento);
-        add(lblProfissionais);
-        add(lblCaixa);
+        painelConteudo.add(lblAgendamento);
+        painelConteudo.add(lblProfissionais);
+        painelConteudo.add(lblCaixa);
 
-        // --- BOTÕES DE AÇÃO ---
         btnAlterarStatus = new JButton("\u21BB  Alterar Status");
-        btnAlterarStatus.setBounds(10, 200, 160, 30);
         estilizarBotao(btnAlterarStatus);
-        add(btnAlterarStatus);
+        painelConteudo.add(btnAlterarStatus);
 
         btnNovoProfissional = new JButton("\u2795  Novo Profissional");
-        btnNovoProfissional.setBounds(10, 240, 160, 30);
         estilizarBotao(btnNovoProfissional);
-        add(btnNovoProfissional);
+        painelConteudo.add(btnNovoProfissional);
 
         btnEditarComissao = new JButton("\u270F  Editar Comissão");
-        btnEditarComissao.setBounds(10, 280, 160, 30);
         estilizarBotao(btnEditarComissao);
-        add(btnEditarComissao);
-        
-        // --- BOTÃO SAIR DO SISTEMA (RETORNO AO LOGIN) ---
-        JButton btnSairSistema = new JButton("Sair do Sistema");
-        btnSairSistema.setBounds(10, 690, 160, 32);
-        estilizarBotao(btnSairSistema);
-        add(btnSairSistema);
+        painelConteudo.add(btnEditarComissao);
+
+        fonteTituloBase = titulo.getFont();
+        fonteLabelAtivoBase = new Font("Segoe UI", Font.BOLD | Font.ITALIC, 15);
+        fonteLabelInativoBase = new Font("Segoe UI", Font.PLAIN | Font.ITALIC, 15);
+        fonteBotaoBase = btnAlterarStatus.getFont();
+
+        aplicarEscala(1.0);
 
         btnSairSistema.addActionListener(e -> {
             int opcao = JOptionPane.showConfirmDialog(
@@ -95,7 +110,6 @@ public class MenuLateral extends JPanel {
             }
         });
 
-        // --- EVENTOS DE CLIQUE (NAVEGAÇÃO) ---
         lblAgendamento.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -130,10 +144,72 @@ public class MenuLateral extends JPanel {
         });
     }
 
-    // Método fábrica para criar os rótulos interativos
-    private JLabel criarLabelClicavel(String texto, int x, int y, boolean isAtivo) {
+    public void aplicarEscala(double fator) {
+        double f = Math.min(Math.max(fator, 0.90), 1.25);
+
+        int larguraMenu = Math.min(250, Math.max(175, ResponsividadeLayout.escalar(180, f)));
+        int alturaAtual = getHeight() > 0 ? getHeight() : 768;
+        setPreferredSize(new Dimension(larguraMenu, alturaAtual));
+
+        int margemX = Math.max(12, ResponsividadeLayout.escalar(16, f));
+        int larguraUtil = Math.max(140, larguraMenu - (margemX * 2));
+
+        ResponsividadeLayout.aplicarFonteEscalada(titulo, fonteTituloBase, f, 15f);
+        int yTitulo = Math.max(18, ResponsividadeLayout.escalar(22, f));
+        int altTitulo = Math.max(28, ResponsividadeLayout.escalar(32, f));
+        titulo.setBounds(margemX, yTitulo, larguraUtil, altTitulo);
+
+        int yNav = yTitulo + altTitulo + Math.max(12, ResponsividadeLayout.escalar(14, f));
+        int passoNav = Math.max(36, ResponsividadeLayout.escalar(40, f));
+        int altNav = Math.max(28, ResponsividadeLayout.escalar(30, f));
+
+        atualizarLabelNavegacao(lblAgendamento, margemX, yNav, larguraUtil, altNav, f);
+        atualizarLabelNavegacao(lblProfissionais, margemX, yNav + passoNav, larguraUtil, altNav, f);
+        atualizarLabelNavegacao(lblCaixa, margemX, yNav + (passoNav * 2), larguraUtil, altNav, f);
+
+        int yAcoes = yNav + (passoNav * 3) + Math.max(20, ResponsividadeLayout.escalar(26, f));
+        int passoBotao = Math.max(38, ResponsividadeLayout.escalar(42, f));
+        int altBotao = Math.max(30, ResponsividadeLayout.escalar(32, f));
+
+        atualizarBotaoAcao(btnAlterarStatus, margemX, yAcoes, larguraUtil, altBotao, f);
+        atualizarBotaoAcao(btnNovoProfissional, margemX, yAcoes + passoBotao, larguraUtil, altBotao, f);
+        atualizarBotaoAcao(btnEditarComissao, margemX, yAcoes + (passoBotao * 2), larguraUtil, altBotao, f);
+
+        int larguraSair = Math.max(140, Math.min(larguraUtil, ResponsividadeLayout.escalar(160, f)));
+        int alturaSair = Math.max(30, ResponsividadeLayout.escalar(34, f));
+        btnSairSistema.setPreferredSize(new Dimension(larguraSair, alturaSair));
+        ResponsividadeLayout.aplicarFonteEscalada(btnSairSistema, fonteBotaoBase, f, 12f);
+
+        if (painelRodape != null) {
+            painelRodape.setLayout(new FlowLayout(FlowLayout.CENTER, 10, Math.max(10, ResponsividadeLayout.escalar(14, f))));
+            painelRodape.revalidate();
+        }
+
+        revalidate();
+        repaint();
+    }
+
+    private void atualizarLabelNavegacao(JLabel lbl, int x, int y, int largura, int altura, double f) {
+        if (lbl == null) {
+            return;
+        }
+        boolean ativo = Boolean.TRUE.equals(lbl.getClientProperty("ativo"));
+        Font base = ativo ? fonteLabelAtivoBase : fonteLabelInativoBase;
+        ResponsividadeLayout.aplicarFonteEscalada(lbl, base, f, 14f);
+        lbl.setBounds(x, y, largura, altura);
+    }
+
+    private void atualizarBotaoAcao(JButton btn, int x, int y, int largura, int altura, double f) {
+        if (btn == null) {
+            return;
+        }
+        ResponsividadeLayout.aplicarFonteEscalada(btn, fonteBotaoBase, f, 12f);
+        btn.setBounds(x, y, largura, altura);
+    }
+
+    private JLabel criarLabelClicavel(String texto, boolean isAtivo) {
         JLabel lbl = new JLabel(texto);
-        lbl.setBounds(x, y, 150, 30);
+        lbl.putClientProperty("ativo", isAtivo);
 
         if (isAtivo) {
             lbl.setFont(new Font("Segoe UI", Font.BOLD | Font.ITALIC, 15));
@@ -145,7 +221,6 @@ public class MenuLateral extends JPanel {
 
         lbl.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        // Efeito Hover (mudar de cor ao passar o mouse apenas se não for a tela ativa)
         lbl.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent e) {
@@ -165,7 +240,6 @@ public class MenuLateral extends JPanel {
         return lbl;
     }
 
-    // GETTERS E MÉTODOS DE CONTROLE
     public JButton getBtnNovoProfissional() {
         return btnNovoProfissional;
     }

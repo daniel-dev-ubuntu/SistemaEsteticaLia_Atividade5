@@ -22,9 +22,13 @@ import javax.swing.table.DefaultTableCellRenderer;
 import java.util.ArrayList;
 import java.util.List;
 import br.com.esteticalia.util.CoresProjeto;
+import br.com.esteticalia.util.ResponsividadeLayout;
 import java.awt.Color;
 
 public class TelaAgendamento_Cadastro extends JFrame {
+
+    private JLabel lblNome, lblSobrenome, lblFone, lblEmail, lblDataCad,
+            lblServicos, lblBuscarTelefone, lblValorTotal;
 
     // Painéis
     private JPanel painelCabecalho, painelCorpo;
@@ -42,32 +46,126 @@ public class TelaAgendamento_Cadastro extends JFrame {
     // Tabela
     private JTable tabelaAgendamentos;
     private DefaultTableModel modeloTabela;
+    private JScrollPane scrollTabela;
 
     //criarFormulario
     private JButton btnAdicionar;
+    private MenuLateral menuLateral;
 
     private Agendamento agendamentoAtual = null;
 
+    private JLabel lblTituloTela;
+    private Font fonteTituloBase;
+    private Font fonteRotuloBase;
+    private Font fonteCampoBase;
+    private Font fonteBotaoBase;
+    private Font fonteTabelaBase;
+    private Font fonteCabecalhoTabelaBase;
+
+    private void inicializarFontesBase() {
+        if (lblTituloTela != null) {
+            fonteTituloBase = lblTituloTela.getFont();
+        }
+        if (lblNome != null) {
+            fonteRotuloBase = lblNome.getFont();
+        }
+        if (txtNome != null) {
+            fonteCampoBase = txtNome.getFont();
+        }
+        if (btnAdicionar != null) {
+            fonteBotaoBase = btnAdicionar.getFont();
+        }
+        if (tabelaAgendamentos != null) {
+            fonteTabelaBase = tabelaAgendamentos.getFont();
+            if (tabelaAgendamentos.getTableHeader() != null) {
+                fonteCabecalhoTabelaBase = tabelaAgendamentos.getTableHeader().getFont();
+            }
+        }
+    }
+
+    private void escalarTelaAgendamento() {
+        if (painelCorpo == null || fonteRotuloBase == null) {
+            return;
+        }
+
+        double fator = Math.min(ResponsividadeLayout.calcularFatorEscala(painelCorpo, 844, 655), 1.25);
+
+        if (lblTituloTela != null && fonteTituloBase != null) {
+            ResponsividadeLayout.aplicarFonteEscalada(lblTituloTela, fonteTituloBase, fator, 26f);
+        }
+
+        JLabel[] rotulos = {
+            lblNome, lblSobrenome, lblFone, lblEmail,
+            lblDataCad, lblServicos, lblBuscarTelefone, lblValorTotal
+        };
+        for (JLabel rotulo : rotulos) {
+            if (rotulo != null) {
+                ResponsividadeLayout.aplicarFonteEscalada(rotulo, fonteRotuloBase, fator, 13f);
+            }
+        }
+
+        if (chkFidelidade != null) {
+            ResponsividadeLayout.aplicarFonteEscalada(chkFidelidade, fonteRotuloBase, fator, 13f);
+        }
+
+        JTextField[] campos = {
+            txtNome, txtSobrenome, txtFone, txtEmail,
+            txtDataCad, txtBuscarTelefone, txtValorTotal
+        };
+        for (JTextField campo : campos) {
+            if (campo != null && fonteCampoBase != null) {
+                ResponsividadeLayout.aplicarFonteEscalada(campo, fonteCampoBase, fator, 13f);
+            }
+        }
+
+        if (comboServicos != null && fonteCampoBase != null) {
+            ResponsividadeLayout.aplicarFonteEscalada(comboServicos, fonteCampoBase, fator, 13f);
+        }
+
+        if (btnAdicionar != null && fonteBotaoBase != null) {
+            ResponsividadeLayout.aplicarFonteEscalada(btnAdicionar, fonteBotaoBase, fator, 12f);
+        }
+
+        if (tabelaAgendamentos != null) {
+            if (fonteTabelaBase != null) {
+                ResponsividadeLayout.aplicarFonteEscalada(tabelaAgendamentos, fonteTabelaBase, fator, 12f);
+            }
+            if (tabelaAgendamentos.getTableHeader() != null && fonteCabecalhoTabelaBase != null) {
+                ResponsividadeLayout.aplicarFonteEscalada(
+                        tabelaAgendamentos.getTableHeader(),
+                        fonteCabecalhoTabelaBase,
+                        fator,
+                        12f
+                );
+            }
+            tabelaAgendamentos.setRowHeight(Math.max(30, ResponsividadeLayout.escalar(34, fator)));
+        }
+
+        painelCorpo.revalidate();
+        painelCorpo.repaint();
+    }
+
     public TelaAgendamento_Cadastro(String usuario) {
+
+        configurarJanela();
         criarEstruturaPrincipal();
         criarFormulario();
         criarTabela();
+        inicializarFontesBase();
         configurarValidacoes();
         configurarMascaraData();
         configurarMascaraTelefone();
-        configurarJanela();
         configurarNavegacaoCampos();
         configurarMascaraBuscaTelefone();
 
-        MenuLateral menuLateral = new MenuLateral(this, usuario);
-        add(menuLateral);
+        this.menuLateral = new MenuLateral(this, usuario, "Agendamentos");
+        add(this.menuLateral, BorderLayout.WEST);
 
-        menuLateral.mostrarNovoProfissional(false);
-        menuLateral.mostrarEditarComissao(false);
-        menuLateral.mostrarAlterarStatus(true);
+        this.menuLateral.mostrarNovoProfissional(false);
+        this.menuLateral.mostrarEditarComissao(false);
+        this.menuLateral.mostrarAlterarStatus(true);
 
-        menuLateral.getBtnAlterarStatus().addActionListener(e -> {
-
+        this.menuLateral.getBtnAlterarStatus().addActionListener(e -> {
             String telefone = JOptionPane.showInputDialog(
                     this,
                     "Digite o telefone da cliente:"
@@ -194,49 +292,83 @@ public class TelaAgendamento_Cadastro extends JFrame {
             }
 
         });
+
         atualizarTabela();
+        double fatorInicial = Math.min(ResponsividadeLayout.calcularFatorEscala(painelCorpo, 844, 655), 1.25);
+        if (menuLateral != null) {
+            menuLateral.aplicarEscala(fatorInicial);
+        }
+        posicionarFormulario();
+        escalarTelaAgendamento();
+        posicionarTabelaResponsiva();
+        ResponsividadeLayout.exibirMaximizada(this);
+        revalidate();
+        repaint();
 
         EventQueue.invokeLater(() -> {
-
             txtNome.requestFocusInWindow();
         });
 
     }
 
     private void configurarJanela() {
-        setTitle("Estética Lia - Gestão de Agendamentos");
-        setSize(1024, 768);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLayout(null);
-        setResizable(false);
-        setLocationRelativeTo(null);
-
+        ResponsividadeLayout.configurarJanelaMaximizada(
+                this,
+                "Estética Lia - Gestão de Agendamentos",
+                1024,
+                700,
+                JFrame.EXIT_ON_CLOSE
+        );
     }
 
     private void criarEstruturaPrincipal() {
-
         painelCabecalho = new JPanel();
-        painelCabecalho.setBackground(CoresProjeto.CINZA);
-        painelCabecalho.setBounds(180, 0, 844, 45);
+        painelCorpo = new JPanel();
 
-        painelCabecalho.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, CoresProjeto.ROSA));
+        JPanel painelDireito = ResponsividadeLayout.criarPainelDireitoComCabecalho(
+                painelCabecalho,
+                painelCorpo,
+                45,
+                CoresProjeto.CINZA,
+                CoresProjeto.ROSA,
+                CoresProjeto.FUNDO_OFF_WHITE
+        );
 
-        painelCorpo = new JPanel(null);
-        painelCorpo.setBackground(CoresProjeto.FUNDO_OFF_WHITE);
-        painelCorpo.setBounds(180, 45, 844, 723);
-
-        add(painelCabecalho);
-        add(painelCorpo);
+        add(painelDireito, BorderLayout.CENTER);
     }
 
     private void criarFormulario() {
 
-        JLabel lblTitulo = new JLabel("Cadastros e Agendamentos");
-        lblTitulo.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, 30));
-        lblTitulo.setForeground(CoresProjeto.BORDO);
-        lblTitulo.setBounds(0, 35, 844, 40);
-        lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-        painelCorpo.add(lblTitulo);
+        lblTituloTela = new JLabel("Cadastros e Agendamentos");
+        lblTituloTela.setFont(new Font("Serif", Font.BOLD | Font.ITALIC, 30));
+        lblTituloTela.setForeground(CoresProjeto.BORDO);
+        lblTituloTela.setBounds(0, 28, 844, 40);
+        lblTituloTela.setHorizontalAlignment(SwingConstants.CENTER);
+        painelCorpo.add(lblTituloTela);
+
+        painelCorpo.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                int larguraUtil = ResponsividadeLayout.larguraUtil(painelCorpo);
+                double fator = Math.min(ResponsividadeLayout.calcularFatorEscala(painelCorpo, 844, 655), 1.25);
+                if (menuLateral != null) {
+                    menuLateral.aplicarEscala(fator);
+                }
+                int yTitulo = Math.max(16, ResponsividadeLayout.escalar(24, fator));
+                int alturaTitulo = Math.max(62, ResponsividadeLayout.escalar(72, fator));
+                lblTituloTela.setBounds(0, yTitulo, larguraUtil, alturaTitulo);
+                posicionarFormulario();
+                escalarTelaAgendamento();
+                posicionarTabelaResponsiva();
+
+                System.out.println(
+                        "fator: " + String.format("%.2f", fator)
+                        + " | Corpo: " + painelCorpo.getWidth() + "x" + painelCorpo.getHeight()
+                        + " | Menu: " + (menuLateral != null ? menuLateral.getWidth() : 0)
+                        + " | Tabela: " + (scrollTabela != null ? scrollTabela.getWidth() + "x" + scrollTabela.getHeight() : "0x0")
+                );
+            }
+        });
 
         int alturaCampo = 30;
         int larguraCampo = 280;
@@ -246,15 +378,16 @@ public class TelaAgendamento_Cadastro extends JFrame {
         int gapY = 60;
 
         // Nome
-        painelCorpo.add(label("Nome:", xEsq, yBase));
+        lblNome = label("Nome:", xEsq, yBase);
+        painelCorpo.add(lblNome);
         txtNome = new JTextField();
         estilizarCampoTexto(txtNome);
         txtNome.setBounds(xEsq, yBase + 20, larguraCampo, alturaCampo);
         painelCorpo.add(txtNome);
 
         // Sobrenome
-        painelCorpo.add(label("Sobrenome:", xDir, yBase));
-
+        lblSobrenome = label("Sobrenome:", xDir, yBase);
+        painelCorpo.add(lblSobrenome);
         txtSobrenome = new JTextField();
         estilizarCampoTexto(txtSobrenome);
         txtSobrenome.setBounds(xDir, yBase + 20, larguraCampo, alturaCampo);
@@ -263,14 +396,16 @@ public class TelaAgendamento_Cadastro extends JFrame {
         // Fone
         int y2 = yBase + gapY;
 
-        painelCorpo.add(label("Fone:", xEsq, y2));
+        lblFone = label("Fone:", xEsq, y2);
+        painelCorpo.add(lblFone);
         txtFone = new JTextField();
         estilizarCampoTexto(txtFone);
         txtFone.setBounds(xEsq, y2 + 20, larguraCampo, alturaCampo);
         painelCorpo.add(txtFone);
 
         // Email
-        painelCorpo.add(label("E-mail:", xDir, y2));
+        lblEmail = label("E-mail:", xDir, y2);
+        painelCorpo.add(lblEmail);
         txtEmail = new JTextField();
         estilizarCampoTexto(txtEmail);
         txtEmail.setBounds(xDir, y2 + 20, larguraCampo, alturaCampo);
@@ -279,7 +414,8 @@ public class TelaAgendamento_Cadastro extends JFrame {
         // Data/Hora
         int y3 = y2 + gapY;
 
-        painelCorpo.add(label("Data / Hora:", xEsq, y3));
+        lblDataCad = label("Data / Hora:", xEsq, y3);
+        painelCorpo.add(lblDataCad);
         txtDataCad = new JTextField();
         estilizarCampoTexto(txtDataCad);
         txtDataCad.setBounds(xEsq, y3 + 20, larguraCampo, alturaCampo);
@@ -287,7 +423,8 @@ public class TelaAgendamento_Cadastro extends JFrame {
         painelCorpo.add(txtDataCad);
 
         // Serviços
-        painelCorpo.add(label("Serviços:", xDir, y3));
+        lblServicos = label("Serviços:", xDir, y3);
+        painelCorpo.add(lblServicos);
         comboServicos = new JComboBox<>(new String[]{
             "Corte Clássico Feminino",
             "Corte Moderno Feminino",
@@ -319,13 +456,15 @@ public class TelaAgendamento_Cadastro extends JFrame {
         int yBuscaBase = y3 + gapY + 40;
         int yBusca = yBuscaBase + 40;
 
-        painelCorpo.add(label("Buscar Cliente por Telefone:", xEsq, yBusca));
+        lblBuscarTelefone = label("Buscar Cliente por Telefone:", xEsq, yBusca);
+        painelCorpo.add(lblBuscarTelefone);
         txtBuscarTelefone = new JTextField();
         estilizarCampoTexto(txtBuscarTelefone);
         txtBuscarTelefone.setBounds(xEsq, yBusca + 20, larguraCampo, alturaCampo);
         painelCorpo.add(txtBuscarTelefone);
 
-        painelCorpo.add(label("Total do Agendamento:", xDir, yBusca));
+        lblValorTotal = label("Total do Agendamento:", xDir, yBusca);
+        painelCorpo.add(lblValorTotal);
         txtValorTotal = new JTextField();
         estilizarCampoTexto(txtValorTotal);
         txtValorTotal.setHorizontalAlignment(SwingConstants.CENTER);
@@ -342,6 +481,7 @@ public class TelaAgendamento_Cadastro extends JFrame {
         painelCorpo.add(chkFidelidade);
 
         configurarBotaoAdicionar(btnAdicionar);
+        posicionarFormulario();
 
     }
 
@@ -1578,12 +1718,172 @@ public class TelaAgendamento_Cadastro extends JFrame {
         tabelaAgendamentos.getColumnModel().getColumn(7)
                 .setCellRenderer(CoresProjeto.criarRendererStatus()); // Status
 
-        JScrollPane scroll = new JScrollPane(tabelaAgendamentos);
-        scroll.setBorder(BorderFactory.createLineBorder(CoresProjeto.BORDO, 1));
+        scrollTabela = new JScrollPane(tabelaAgendamentos);
+        scrollTabela.setBorder(BorderFactory.createLineBorder(CoresProjeto.BORDO, 1));
 
-        scroll.setBounds(32, 480, 783, 195);
-        painelCorpo.add(scroll);
+        scrollTabela.setBounds(32, 480, 783, 195);
+        painelCorpo.add(scrollTabela);
 
+    }
+
+    private void posicionarFormulario() {
+        int larguraPainel = painelCorpo.getWidth();
+        int alturaPainel = painelCorpo.getHeight();
+
+        if (larguraPainel <= 0) {
+            larguraPainel = 844;
+        }
+        if (alturaPainel <= 0) {
+            alturaPainel = 655;
+        }
+
+        double fatorBruto = ResponsividadeLayout.calcularFatorEscala(painelCorpo, 844, 655);
+        double fator = Math.min(fatorBruto, 1.25);
+
+        // Progresso de 0.0 (janela menor) até 1.0 (janela ampla/maximizada)
+        double progressoLargura = Math.min(1.0, Math.max(0.0, (larguraPainel - 844.0) / (1695.0 - 844.0)));
+
+        int margemExterna = (int) Math.round(20 + (18 * progressoLargura));
+
+        // Em janela menor abre moderadamente; ao maximizar abre bem mais o centro
+        int espacoColunasMin = 90;
+        int espacoColunasMax = 320;
+        int espacoColunas = (int) Math.round(espacoColunasMin + ((espacoColunasMax - espacoColunasMin) * progressoLargura));
+        espacoColunas = Math.min(espacoColunas, Math.max(50, (larguraPainel - (margemExterna * 2)) - 440));
+
+        int larguraDisponivel = Math.max(520, larguraPainel - (margemExterna * 2));
+
+        // Em janela menor aproxima mais as pontas dos campos da largura da tabela
+        int larguraCampoMin = 335;
+        int larguraCampoMax = 610;
+        int larguraCampoAlvo = (int) Math.round(larguraCampoMin + ((larguraCampoMax - larguraCampoMin) * progressoLargura));
+        int larguraCampo = Math.min(larguraCampoAlvo, Math.max(220, (larguraDisponivel - espacoColunas) / 2));
+
+        // Fator focado na altura com ganho extra suave quando a tela maximiza
+        double fatorAlturaBruto = (double) alturaPainel / 618.0;
+        double fatorAltura = Math.min(1.30, Math.max(0.94, fatorAlturaBruto));
+        double fatorVerticalSuave = 1.0 + ((fatorAltura - 1.0) * 0.85);
+
+        // Campos um pouco mais encorpados com o ganho vertical, mantendo piso na tela pequena
+        int alturaCampo = Math.min(50, Math.max(28, ResponsividadeLayout.escalar(36, fatorVerticalSuave)));
+        int alturaRotulo = Math.max(20, ResponsividadeLayout.escalar(22, fatorVerticalSuave));
+
+        int larguraBloco = (larguraCampo * 2) + espacoColunas;
+        int offsetX = Math.max(20, (larguraPainel - larguraBloco) / 2);
+
+        int xEsq = offsetX;
+        int xDir = offsetX + larguraCampo + espacoColunas;
+
+        // Mais respiro para o título e entre as linhas do formulário quando há altura
+        int yBase = Math.max(84, ResponsividadeLayout.escalar(106, fatorVerticalSuave));
+        int gapY = Math.max(56, ResponsividadeLayout.escalar(68, fatorVerticalSuave));
+
+        lblNome.setBounds(xEsq, yBase, larguraCampo, alturaRotulo);
+        txtNome.setBounds(xEsq, yBase + alturaRotulo, larguraCampo, alturaCampo);
+
+        lblSobrenome.setBounds(xDir, yBase, larguraCampo, alturaRotulo);
+        txtSobrenome.setBounds(xDir, yBase + alturaRotulo, larguraCampo, alturaCampo);
+
+        int y2 = yBase + gapY;
+        lblFone.setBounds(xEsq, y2, larguraCampo, alturaRotulo);
+        txtFone.setBounds(xEsq, y2 + alturaRotulo, larguraCampo, alturaCampo);
+
+        lblEmail.setBounds(xDir, y2, larguraCampo, alturaRotulo);
+        txtEmail.setBounds(xDir, y2 + alturaRotulo, larguraCampo, alturaCampo);
+
+        int y3 = y2 + gapY;
+        lblDataCad.setBounds(xEsq, y3, larguraCampo, alturaRotulo);
+        txtDataCad.setBounds(xEsq, y3 + alturaRotulo, larguraCampo, alturaCampo);
+
+        lblServicos.setBounds(xDir, y3, larguraCampo, alturaRotulo);
+        comboServicos.setBounds(xDir, y3 + alturaRotulo, larguraCampo, alturaCampo);
+
+        int larguraBotao = Math.min(240, Math.max(165, ResponsividadeLayout.escalar(195, fator)));
+        int alturaBotao = Math.max(28, ResponsividadeLayout.escalar(35, fatorVerticalSuave));
+        int xBotao = xDir + Math.max(10, (larguraCampo - larguraBotao) / 2);
+        int yBotao = y3 + alturaRotulo + alturaCampo + Math.max(9, ResponsividadeLayout.escalar(13, fatorVerticalSuave));
+        btnAdicionar.setBounds(xBotao, yBotao, larguraBotao, alturaBotao);
+
+        int yBusca = Math.max(
+                y3 + gapY + Math.max(60, ResponsividadeLayout.escalar(72, fatorVerticalSuave)),
+                yBotao + alturaBotao + Math.max(10, ResponsividadeLayout.escalar(14, fatorVerticalSuave))
+        );
+
+        lblBuscarTelefone.setBounds(xEsq, yBusca, larguraCampo, alturaRotulo);
+        txtBuscarTelefone.setBounds(xEsq, yBusca + alturaRotulo, larguraCampo, alturaCampo);
+
+        lblValorTotal.setBounds(xDir, yBusca, larguraCampo, alturaRotulo);
+        txtValorTotal.setBounds(xDir, yBusca + alturaRotulo, larguraCampo, alturaCampo);
+
+        int larguraCheck = Math.max(135, ResponsividadeLayout.escalar(160, fator));
+        int alturaCheck = Math.max(22, ResponsividadeLayout.escalar(27, fatorVerticalSuave));
+        int xCheck = offsetX + (larguraBloco - larguraCheck) / 2;
+        int yCheck = yBusca + alturaRotulo + alturaCampo + Math.max(11, ResponsividadeLayout.escalar(16, fatorVerticalSuave));
+        chkFidelidade.setBounds(xCheck, yCheck, larguraCheck, alturaCheck);
+    }
+
+    private void posicionarTabelaResponsiva() {
+        if (scrollTabela == null || painelCorpo == null) {
+            return;
+        }
+
+        int larguraPainel = painelCorpo.getWidth();
+        int alturaPainel = painelCorpo.getHeight();
+
+        if (larguraPainel <= 0) {
+            larguraPainel = 844;
+        }
+        if (alturaPainel <= 0) {
+            alturaPainel = 655;
+        }
+
+        double fator = Math.min(ResponsividadeLayout.calcularFatorEscala(painelCorpo, 844, 655), 1.25);
+
+        int baseChk = (chkFidelidade != null && chkFidelidade.getHeight() > 0)
+                ? chkFidelidade.getY() + chkFidelidade.getHeight()
+                : ResponsividadeLayout.escalar(440, fator);
+
+        int espacoAposChk = alturaPainel < 660
+                ? 8
+                : Math.max(16, ResponsividadeLayout.escalar(22, fator));
+
+        int margemInferior = alturaPainel < 660
+                ? 6
+                : Math.max(14, ResponsividadeLayout.escalar(20, fator));
+
+        int margemLateral = larguraPainel < 860
+                ? 16
+                : Math.max(24, ResponsividadeLayout.escalar(36, fator));
+
+        int alturaLinha = alturaPainel < 680
+                ? Math.max(26, ResponsividadeLayout.escalar(30, fator))
+                : Math.min(46, Math.max(36, ResponsividadeLayout.escalar(40, fator)));
+
+        int alturaCabecalho = alturaPainel < 680
+                ? Math.max(26, ResponsividadeLayout.escalar(30, fator))
+                : Math.min(44, Math.max(34, ResponsividadeLayout.escalar(38, fator)));
+
+        int yTabela = baseChk + espacoAposChk;
+        int xTabela = margemLateral;
+        int larguraTabela = Math.max(260, larguraPainel - (margemLateral * 2));
+
+        // Cabeçalho + 6 linhas com pequena folga para bordas do JScrollPane
+        int alturaAlvoSeisLinhas = alturaCabecalho + (alturaLinha * 6) + 8;
+        int alturaMinimaTabela = alturaPainel < 640 ? 105 : 130;
+        int alturaDisponivelTabela = Math.max(alturaMinimaTabela, alturaPainel - yTabela - margemInferior);
+        int alturaTabela = Math.min(alturaAlvoSeisLinhas, alturaDisponivelTabela);
+
+        scrollTabela.setBounds(xTabela, yTabela, larguraTabela, alturaTabela);
+
+        if (tabelaAgendamentos != null) {
+            tabelaAgendamentos.setRowHeight(alturaLinha);
+            if (tabelaAgendamentos.getTableHeader() != null) {
+                java.awt.Dimension dimCabecalho = tabelaAgendamentos.getTableHeader().getPreferredSize();
+                tabelaAgendamentos.getTableHeader().setPreferredSize(
+                        new java.awt.Dimension(dimCabecalho.width, alturaCabecalho)
+                );
+            }
+        }
     }
 
     private void foco(JComponent c) {

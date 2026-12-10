@@ -1,34 +1,58 @@
 package br.com.esteticalia.view;
 
 import br.com.esteticalia.util.CoresProjeto;
+import br.com.esteticalia.util.ResponsividadeLayout;
 import java.awt.Dimension;
 import javax.swing.JOptionPane;
 
 public class TelaLogin extends javax.swing.JFrame {
 
+    private java.awt.Font fonteTituloBase;
+    private java.awt.Font fonteLabelBase;
+    private java.awt.Font fonteCampoBase;
+    private java.awt.Font fonteBotaoBase;
+
     public TelaLogin() {
         initComponents();
 
-        setTitle("Estética Lia - Login");
+        fonteTituloBase = Lab_TituloLogin.getFont();
+        fonteLabelBase = Lab_UsuarioLogin.getFont();
+        fonteCampoBase = txt_LoginUsuario.getFont();
+        fonteBotaoBase = btn_LoginUsuario.getFont();
 
-        getContentPane().setBackground(br.com.esteticalia.util.CoresProjeto.FUNDO_OFF_WHITE);
-        setSize(1024, 768);
-        setLocationRelativeTo(null);
-        setResizable(false);
+        ResponsividadeLayout.configurarJanelaMaximizada(
+                this,
+                "Estética Lia - Login",
+                1024,
+                768,
+                javax.swing.JFrame.EXIT_ON_CLOSE
+        );
 
-        pain_CabecalhoLogin.setPreferredSize(new Dimension(1024, 45));
-        pain_CabecalhoLogin.setMinimumSize(new Dimension(1024, 45));
+        pain_CabecalhoLogin.setMinimumSize(new Dimension(0, 45));
+        pain_CabecalhoLogin.setPreferredSize(new Dimension(0, 45));
 
-        pain_CorpoLogin.setPreferredSize(new Dimension(1024, 723));
-        pain_CorpoLogin.setMinimumSize(new Dimension(1024, 723));
+        pain_CentralLogin.setVisible(false);
 
         linhaRosa1.setBackground(CoresProjeto.ROSA);
-        linhaRosa1.setPreferredSize(new Dimension(linhaRosa1.getWidth(), 1));
+        linhaRosa1.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
+        linhaRosa1.setPreferredSize(new Dimension(800, 1));
         linhaRosa1.setMinimumSize(new Dimension(50, 1));
 
         linhaRosa2.setBackground(CoresProjeto.ROSA);
-        linhaRosa2.setPreferredSize(new Dimension(linhaRosa2.getWidth(), 1));
+        linhaRosa2.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
+        linhaRosa2.setPreferredSize(new Dimension(800, 1));
         linhaRosa2.setMinimumSize(new Dimension(50, 1));
+
+        getContentPane().removeAll();
+        getContentPane().setLayout(new java.awt.BorderLayout());
+        getContentPane().add(pain_CabecalhoLogin, java.awt.BorderLayout.NORTH);
+
+        pain_CorpoLogin.setMinimumSize(new Dimension(0, 0));
+        pain_CorpoLogin.setPreferredSize(new Dimension(1024, 723));
+        pain_CorpoLogin.setLayout(new java.awt.GridBagLayout());
+        getContentPane().add(pain_CorpoLogin, java.awt.BorderLayout.CENTER);
+
+        centralizarFormularioLogin();
 
         txt_LoginUsuario.setBackground(CoresProjeto.ROSA_SUAVE);
         txt_SenhaUsuario.setBackground(CoresProjeto.ROSA_SUAVE);
@@ -41,6 +65,10 @@ public class TelaLogin extends javax.swing.JFrame {
 
         txt_LoginUsuario.setCaretColor(new java.awt.Color(102, 50, 50));
         txt_SenhaUsuario.setCaretColor(new java.awt.Color(102, 50, 50));
+
+        Lab_UsuarioLogin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        Lab_SenhaUsuario.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        Lab_TituloLogin.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         txt_LoginUsuario.requestFocusInWindow();
 
@@ -83,6 +111,7 @@ public class TelaLogin extends javax.swing.JFrame {
                             txt_LoginUsuario.requestFocusInWindow();
                             txt_LoginUsuario.selectAll();
                         });
+
                     }
                 }
             }
@@ -110,6 +139,95 @@ public class TelaLogin extends javax.swing.JFrame {
             }
         });
 
+        ResponsividadeLayout.aoRedimensionar(pain_CorpoLogin, this::escalarTelaLogin);
+        ResponsividadeLayout.exibirMaximizada(this);
+        escalarTelaLogin();
+    }
+
+    private void centralizarFormularioLogin() {
+        pain_CorpoLogin.removeAll();
+
+        pain_CentralLogin.setVisible(true);
+        pain_CentralLogin.setMinimumSize(new Dimension(0, 24));
+        pain_CentralLogin.setPreferredSize(new Dimension(800, 24));
+        pain_CentralLogin.setMaximumSize(new Dimension(Integer.MAX_VALUE, 24));
+
+        linhaRosa1.setMinimumSize(new Dimension(0, 1));
+        linhaRosa1.setPreferredSize(new Dimension(800, 1));
+        linhaRosa1.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
+
+        linhaRosa2.setMinimumSize(new Dimension(0, 1));
+        linhaRosa2.setPreferredSize(new Dimension(800, 1));
+        linhaRosa2.setMaximumSize(new Dimension(Integer.MAX_VALUE, 1));
+
+        java.awt.GridBagConstraints restricoes = new java.awt.GridBagConstraints();
+        restricoes.gridx = 0;
+        restricoes.weightx = 1.0;
+        restricoes.anchor = java.awt.GridBagConstraints.CENTER;
+
+        restricoes.gridy = 0;
+        restricoes.fill = java.awt.GridBagConstraints.NONE;
+        restricoes.insets = new java.awt.Insets(6, 20, 10, 20);
+        pain_CorpoLogin.add(Lab_TituloLogin, restricoes);
+
+        restricoes.gridy = 1;
+        restricoes.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        restricoes.insets = new java.awt.Insets(0, 0, 6, 0);
+        pain_CorpoLogin.add(linhaRosa1, restricoes);
+
+        restricoes.gridy = 2;
+        restricoes.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        restricoes.insets = new java.awt.Insets(0, 0, 6, 0);
+        pain_CorpoLogin.add(pain_CentralLogin, restricoes);
+
+        restricoes.gridy = 3;
+        restricoes.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        restricoes.insets = new java.awt.Insets(0, 0, 16, 0);
+        pain_CorpoLogin.add(linhaRosa2, restricoes);
+
+        restricoes.gridy = 4;
+        restricoes.fill = java.awt.GridBagConstraints.NONE;
+        restricoes.insets = new java.awt.Insets(8, 20, 6, 20);
+        pain_CorpoLogin.add(Lab_UsuarioLogin, restricoes);
+
+        restricoes.gridy = 5;
+        restricoes.insets = new java.awt.Insets(0, 20, 22, 20);
+        pain_CorpoLogin.add(txt_LoginUsuario, restricoes);
+
+        restricoes.gridy = 6;
+        restricoes.insets = new java.awt.Insets(4, 20, 6, 20);
+        pain_CorpoLogin.add(Lab_SenhaUsuario, restricoes);
+
+        restricoes.gridy = 7;
+        restricoes.insets = new java.awt.Insets(0, 20, 28, 20);
+        pain_CorpoLogin.add(txt_SenhaUsuario, restricoes);
+
+        restricoes.gridy = 8;
+        restricoes.insets = new java.awt.Insets(4, 20, 14, 20);
+        pain_CorpoLogin.add(btn_LoginUsuario, restricoes);
+    }
+
+    private void escalarTelaLogin() {
+        double fator = ResponsividadeLayout.calcularFatorEscala(pain_CorpoLogin, 1024, 723);
+
+        ResponsividadeLayout.aplicarFonteEscalada(Lab_TituloLogin, fonteTituloBase, fator, 28f);
+        ResponsividadeLayout.aplicarFonteEscalada(Lab_UsuarioLogin, fonteLabelBase, fator, 18f);
+        ResponsividadeLayout.aplicarFonteEscalada(Lab_SenhaUsuario, fonteLabelBase, fator, 18f);
+        ResponsividadeLayout.aplicarFonteEscalada(txt_LoginUsuario, fonteCampoBase, fator, 14f);
+        ResponsividadeLayout.aplicarFonteEscalada(txt_SenhaUsuario, fonteCampoBase, fator, 14f);
+        ResponsividadeLayout.aplicarFonteEscalada(btn_LoginUsuario, fonteBotaoBase, fator, 16f);
+
+        int larguraCampo = ResponsividadeLayout.escalar(346, fator);
+        int alturaCampo = ResponsividadeLayout.escalar(38, fator);
+        txt_LoginUsuario.setPreferredSize(new java.awt.Dimension(larguraCampo, alturaCampo));
+        txt_SenhaUsuario.setPreferredSize(new java.awt.Dimension(larguraCampo, alturaCampo));
+
+        int larguraBotao = ResponsividadeLayout.escalar(151, fator);
+        int alturaBotao = ResponsividadeLayout.escalar(56, fator);
+        btn_LoginUsuario.setPreferredSize(new java.awt.Dimension(larguraBotao, alturaBotao));
+
+        pain_CorpoLogin.revalidate();
+        pain_CorpoLogin.repaint();
     }
 
     private void efetuarLogin() {
